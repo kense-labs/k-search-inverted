@@ -1,0 +1,8 @@
+{
+  "scope": "以 UTF-8 词项构建倒排表，按词频降序、文档 ID 升序输出，最多 256 个词项与文档组合。调用方先分词。",
+  "domain": "三篇文档各 0 到 3 次命中，核对排序、并列和空结果。",
+  "mutant": [
+    "fn before(a: Hit, b: Hit) -> bool { return a.count > b.count || (a.count == b.count && a.id < b.id); }",
+    "fn before(a: Hit, b: Hit) -> bool { return a.count < b.count || (a.count == b.count && a.id < b.id); }"
+  ]
+}
